@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { Suspense, ViewTransition } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -16,6 +16,7 @@ import {
   getRelatedPosts,
 } from "@/lib/data";
 import { formatDate } from "@/lib/utils";
+import { buildReviewJsonLd, getSiteUrl } from "@/lib/seo";
 
 type ReviewPageProps = {
   params: Promise<{ slug: string }>;
@@ -29,12 +30,29 @@ export async function generateMetadata({
   if (!post) {
     return { title: "Không tìm thấy bài viết" };
   }
+  const description =
+    post.excerpt || `Đánh giá chi tiết ${post.product_name || post.title}`;
+  const canonicalUrl = `${getSiteUrl()}/review/${post.slug}`;
+
   return {
     title: post.title,
-    description: post.excerpt || `Đánh giá chi tiết ${post.product_name || post.title}`,
+    description,
+    alternates: {
+      canonical: canonicalUrl,
+    },
     openGraph: {
+      type: "article",
       title: post.title,
-      description: post.excerpt || undefined,
+      description,
+      url: canonicalUrl,
+      publishedTime: post.published_at || post.created_at,
+      modifiedTime: post.updated_at || post.published_at || post.created_at,
+      images: post.cover_image ? [post.cover_image] : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description,
       images: post.cover_image ? [post.cover_image] : undefined,
     },
   };
@@ -56,11 +74,16 @@ async function ReviewDetailContent({
   }
 
   const relatedPosts = await getRelatedPosts(post.id, post.category_id, 3);
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const siteUrl = getSiteUrl();
   const canonicalUrl = `${siteUrl}/review/${post.slug}`;
+  const reviewJsonLd = buildReviewJsonLd(post);
 
   return (
     <div className="min-h-screen flex flex-col bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewJsonLd) }}
+      />
       <PostViewTracker slug={post.slug} />
       <Header categories={categories} />
 
@@ -87,9 +110,11 @@ async function ReviewDetailContent({
         {/* Article Header */}
         <article>
           <header className="bento-card p-5 sm:p-8">
-            <h1 className="font-serif text-2xl sm:text-4xl font-bold text-neutral-950 leading-tight">
-              {post.title}
-            </h1>
+            <ViewTransition name={`review-title-${post.slug}`} share="morph" default="none">
+              <h1 className="font-serif text-2xl sm:text-4xl font-bold text-neutral-950 leading-tight">
+                {post.title}
+              </h1>
+            </ViewTransition>
 
             {post.excerpt && (
               <p className="mt-3 text-base sm:text-lg text-neutral-600 leading-relaxed">
@@ -112,13 +137,15 @@ async function ReviewDetailContent({
 
           {/* Cover Image */}
           {post.cover_image && (
-            <div className="my-6 border border-dashed border-neutral-400 overflow-hidden bg-neutral-100">
-              <img
-                src={post.cover_image}
-                alt={post.title}
-                className="w-full max-h-[480px] object-cover"
-              />
-            </div>
+            <ViewTransition name={`review-cover-${post.slug}`} share="morph" default="none">
+              <div className="my-6 border border-dashed border-neutral-400 overflow-hidden bg-neutral-100">
+                <img
+                  src={post.cover_image}
+                  alt={post.title}
+                  className="w-full max-h-[480px] object-cover"
+                />
+              </div>
+            </ViewTransition>
           )}
 
           {/* Structured Rating & Pros/Cons */}

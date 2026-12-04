@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { ReviewCard } from "@/components/ReviewCard";
 import { CategorySlider } from "@/components/CategorySlider";
 import { getCategories, getPublishedPosts } from "@/lib/data";
+import { buildWebsiteJsonLd } from "@/lib/seo";
 
 async function HomeContent() {
   const [categories, posts] = await Promise.all([
@@ -25,8 +26,14 @@ async function HomeContent() {
     return acc;
   }, {});
 
+  const websiteJsonLd = buildWebsiteJsonLd();
+
   return (
     <div className="min-h-screen flex flex-col bg-neutral-100">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+      />
       <Header categories={categories} />
 
       <main className="flex-1 w-full">

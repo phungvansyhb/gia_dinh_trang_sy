@@ -7,6 +7,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ReviewCard } from "@/components/ReviewCard";
 import { getCategories, getPublishedPosts } from "@/lib/data";
+import { getSiteUrl } from "@/lib/seo";
 
 type CategoryPageProps = {
   params: Promise<{ slug: string }>;
@@ -19,9 +20,23 @@ export async function generateMetadata({
   const categories = await getCategories();
   const category = categories.find((c) => c.slug === slug);
   if (!category) return { title: "Danh mục không tồn tại" };
+  const title = `${category.name} — Review Mẹ & Bé`;
+  const description =
+    category.description ||
+    `Tổng hợp bài review sản phẩm ${category.name} thực tế từ Gia Đình Trang Sỹ.`;
+  const canonicalUrl = `${getSiteUrl()}/danh-muc/${category.slug}`;
+
   return {
-    title: `${category.name} — Review Mẹ & Bé`,
-    description: category.description || undefined,
+    title,
+    description,
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonicalUrl,
+    },
   };
 }
 

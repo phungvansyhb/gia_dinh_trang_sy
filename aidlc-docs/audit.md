@@ -61,3 +61,48 @@
   - Appended entry to [`aidlc-docs/audit.md`](audit.md).
   - Committed and pushed all modified/new files to `origin`.
 - **Verification & Gate Status**: Verified `npm run build` passed before commit; pushed to remote repository.
+
+---
+
+## [2026-12-04T09:06:30Z] — Prompt 5: Brand Loading Curtain, Minimalist 404/500, Mother & Baby Favicon, and SEO Upgrades (`/grill-me`)
+- **Phase / Stage**: `CONSTRUCTION / UX, Branding & SEO Enhancement`
+- **User Input**: `"/grill-me thêm hiệu ứng loading cho web mang phong cách riêng , cải thêm SEO : thêm 404 page , 500 page, thay favicon icon"`
+- **Clarifications / Decisions** (via `/grill-me` interview):
+  - **Loading Effect**: Full Splash Curtain (`SplashCurtain`) in Monochrome Editorial style (#0A0A0A, dashed border, Mother & Baby line-art, `Playfair Display` wordmark, progress bar, upward curtain reveal) on every hard reload (~1.5s), paired with Skeleton Bento Dashed `loading.tsx` files for internal route transitions.
+  - **Favicon**: Minimalist Mother & Baby line-art icon in black/white with dashed border (`src/app/icon.svg` + `src/app/apple-icon.tsx`), replacing default `src/app/favicon.ico`.
+  - **404 & 500 Pages**: Ultra-minimalist Monochrome Bento style (`src/app/not-found.tsx` with `noindex` metadata, `src/app/error.tsx`, `src/app/global-error.tsx`) showing only error code, short message, and "Quay về trang chủ" (plus "Thử lại" on 500).
+  - **SEO**: Full technical SEO (`metadataBase`, canonical URLs, OpenGraph & Twitter cards in `layout.tsx`, `review/[slug]/page.tsx`, `danh-muc/[slug]/page.tsx`; dynamic `src/app/sitemap.ts`; `src/app/robots.ts`; `src/app/opengraph-image.tsx`; JSON-LD `WebSite` + `SearchAction` and `Review` + `Product` schemas via `src/lib/seo.ts`).
+- **Artifacts & Files Updated**:
+  - Created [`src/components/SplashCurtain.tsx`](../src/components/SplashCurtain.tsx), [`src/lib/seo.ts`](../src/lib/seo.ts)
+  - Created [`src/app/icon.svg`](../src/app/icon.svg), [`src/app/apple-icon.tsx`](../src/app/apple-icon.tsx), [`src/app/opengraph-image.tsx`](../src/app/opengraph-image.tsx), [`src/app/robots.ts`](../src/app/robots.ts), [`src/app/sitemap.ts`](../src/app/sitemap.ts) (removed old `src/app/favicon.ico`)
+  - Created [`src/app/not-found.tsx`](../src/app/not-found.tsx), [`src/app/error.tsx`](../src/app/error.tsx), [`src/app/global-error.tsx`](../src/app/global-error.tsx)
+  - Created [`src/app/loading.tsx`](../src/app/loading.tsx), [`src/app/danh-muc/[slug]/loading.tsx`](../src/app/danh-muc/[slug]/loading.tsx), [`src/app/review/[slug]/loading.tsx`](../src/app/review/[slug]/loading.tsx), [`src/app/tim-kiem/loading.tsx`](../src/app/tim-kiem/loading.tsx)
+  - Updated [`src/app/globals.css`](../src/app/globals.css), [`src/app/layout.tsx`](../src/app/layout.tsx), [`src/app/page.tsx`](../src/app/page.tsx), [`src/app/review/[slug]/page.tsx`](../src/app/review/[slug]/page.tsx), [`src/app/danh-muc/[slug]/page.tsx`](../src/app/danh-muc/[slug]/page.tsx)
+- **Verification & Gate Status**: Targeted ESLint on all 17 new/modified JS/TS files passed with 0 errors (1 pre-existing `<img>` warning in `review/[slug]/page.tsx`). `next build` compiled and passed TypeScript check (`Finished TypeScript in 9.0s`), with a pre-existing prerender error on `/admin/(dashboard)/posts/[id]/page` under `cacheComponents: true`.
+
+---
+
+## [2026-12-04T09:08:30Z] — Prompt 6: Native View Transitions (List to Detail Morph)
+- **Phase / Stage**: `CONSTRUCTION / UX Enhancement`
+- **User Input**: `"thêm hiệu ứng view-transition khi chuyển từ màn list sang detail"`
+- **Clarifications / Decisions**:
+  - Used React 19.3 / Next.js 16 native `<ViewTransition>` shared-element morphing (`share="morph" default="none"`) between list cards ([`ReviewCard`](../src/components/ReviewCard.tsx)) and the detail page ([`review/[slug]/page.tsx`](../src/app/review/%5Bslug%5D/page.tsx)) for both cover image (`review-cover-{slug}`) and article title (`review-title-{slug}`).
+  - Added smooth `380ms cubic-bezier(0.22, 1, 0.36, 1)` timing, subtle `2px` mid-flight blur (`via-blur`), and `prefers-reduced-motion` support in [`src/app/globals.css`](../src/app/globals.css).
+- **Artifacts & Files Updated**:
+  - [`src/components/ReviewCard.tsx`](../src/components/ReviewCard.tsx)
+  - [`src/app/review/[slug]/page.tsx`](../src/app/review/%5Bslug%5D/page.tsx)
+  - [`src/app/globals.css`](../src/app/globals.css)
+  - [`aidlc-docs/aidlc-state.md`](aidlc-state.md)
+- **Verification & Gate Status**: Running `npx eslint` and `npx tsc --noEmit`.
+
+---
+
+## [2026-12-04T09:10:20Z] — Prompt 7: Commit and Push Loading, Favicon, 404/500, SEO & View Transitions
+- **Phase / Stage**: `CONSTRUCTION / Git Commit & Push`
+- **User Input**: `"commit và push"`
+- **Clarifications / Decisions**:
+  - Staged and committed brand loading curtain (`SplashCurtain`), Bento dashed `loading.tsx` skeletons, Mother & Baby line-art favicon (`icon.svg`, `apple-icon.tsx`), minimalist `404`/`500` pages, technical SEO (`robots.ts`, `sitemap.ts`, `opengraph-image.tsx`, JSON-LD, canonical metadata), native `<ViewTransition>` list-to-detail morphing, and AI-DLC audit/state updates to `origin/main`.
+- **Artifacts & Files Updated**:
+  - Appended entry to [`aidlc-docs/audit.md`](audit.md).
+  - Committed and pushed all changes to `origin/main`.
+- **Verification & Gate Status**: Targeted ESLint (0 errors) and `npx tsc --noEmit` (exit code 0) verified before commit.

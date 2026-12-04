@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Be_Vietnam_Pro, Playfair_Display } from "next/font/google";
+import { SplashCurtain } from "@/components/SplashCurtain";
+import { getSiteUrl } from "@/lib/seo";
 import "./globals.css";
 
 const beVietnamPro = Be_Vietnam_Pro({
@@ -17,13 +19,44 @@ const playfairDisplay = Playfair_Display({
   display: "swap",
 });
 
+const siteUrl = getSiteUrl();
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Gia Đình Trang Sỹ — Review Sản Phẩm Mẹ & Bé Trung Thực",
     template: "%s | Gia Đình Trang Sỹ",
   },
   description:
     "Chia sẻ trải nghiệm thực tế, đánh giá công tâm các sản phẩm mẹ và bé: bỉm tã, sữa, ăn dặm, xe đẩy và đồ dùng cho mẹ sau sinh.",
+  alternates: {
+    canonical: "./",
+  },
+  openGraph: {
+    type: "website",
+    locale: "vi_VN",
+    siteName: "Gia Đình Trang Sỹ",
+    title: "Gia Đình Trang Sỹ — Review Sản Phẩm Mẹ & Bé Trung Thực",
+    description:
+      "Chia sẻ trải nghiệm thực tế, đánh giá công tâm các sản phẩm mẹ và bé: bỉm tã, sữa, ăn dặm, xe đẩy và đồ dùng cho mẹ sau sinh.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Gia Đình Trang Sỹ — Review Sản Phẩm Mẹ & Bé Trung Thực",
+    description:
+      "Chia sẻ trải nghiệm thực tế, đánh giá công tâm các sản phẩm mẹ và bé.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -33,6 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${beVietnamPro.variable} ${playfairDisplay.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-neutral-100 text-neutral-950 selection:bg-neutral-950 selection:text-white">
+        <SplashCurtain />
         {children}
       </body>
     </html>
