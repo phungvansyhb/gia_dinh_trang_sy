@@ -1,10 +1,16 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { LayoutDashboard, PenSquare, FolderOpen, ExternalLink } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { AdminSignOutButton } from "@/components/admin/AdminSignOutButton";
+
+async function DynamicMarker() {
+  await connection();
+  return null;
+}
 
 async function AdminGuard({ children }: { children: React.ReactNode }) {
   if (!isSupabaseConfigured()) {
@@ -99,14 +105,19 @@ export default function AdminDashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen flex items-center justify-center text-sm text-neutral-500">
-          Đang kiểm tra quyền truy cập...
-        </div>
-      }
-    >
-      <AdminGuard>{children}</AdminGuard>
-    </Suspense>
+    <>
+      <Suspense fallback={null}>
+        <DynamicMarker />
+      </Suspense>
+      <Suspense
+        fallback={
+          <div className="min-h-screen flex items-center justify-center text-sm text-neutral-500">
+            Đang kiểm tra quyền truy cập...
+          </div>
+        }
+      >
+        <AdminGuard>{children}</AdminGuard>
+      </Suspense>
+    </>
   );
 }

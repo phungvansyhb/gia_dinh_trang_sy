@@ -106,3 +106,29 @@
   - Appended entry to [`aidlc-docs/audit.md`](audit.md).
   - Committed and pushed all changes to `origin/main`.
 - **Verification & Gate Status**: Targeted ESLint (0 errors) and `npx tsc --noEmit` (exit code 0) verified before commit.
+
+---
+
+## [2026-12-04T09:22:30Z] — Prompt 8: Fix Vercel Build Prerender Error on `/admin/posts/[id]`
+- **Phase / Stage**: `CONSTRUCTION / Bug Fix & Build Verification`
+- **User Input**: `"built trên vercel đang gặp lỗi Route \"/admin/posts/[id]\": Next.js encountered uncached or runtime data in generateMetadata()... Export encountered an error on /admin/(dashboard)/posts/[id]/page: /admin/posts/[id], exiting the build."`
+- **Clarifications / Decisions**:
+  - **Root Cause**: With Next.js 16.5.0 `cacheComponents: true` + `partialPrefetching: true`, `AdminDashboardLayout` wraps `{children}` inside `<AdminGuard>` (which suspends on `cookies()` via `createClient()`), preventing dynamic child routes like `/admin/posts/[id]` from being reached during prerender while root file-based metadata (`opengraph-image.tsx` / `apple-icon.tsx`) triggers dynamic metadata validation on the `[id]` segment.
+  - **Fix**: Added a `DynamicMarker` component calling `await connection()` inside `<Suspense fallback={null}>` in [`src/app/admin/(dashboard)/layout.tsx`](../src/app/admin/%28dashboard%29/layout.tsx), and refactored [`src/app/admin/(dashboard)/posts/[id]/page.tsx`](../src/app/admin/%28dashboard%29/posts/%5Bid%5D/page.tsx) to export static `metadata` (`noindex, nofollow`) and wrap `EditPostContent` in `<Suspense>`.
+- **Artifacts & Files Updated**:
+  - [`src/app/admin/(dashboard)/layout.tsx`](../src/app/admin/%28dashboard%29/layout.tsx)
+  - [`src/app/admin/(dashboard)/posts/[id]/page.tsx`](../src/app/admin/%28dashboard%29/posts/%5Bid%5D/page.tsx)
+  - [`aidlc-docs/audit.md`](audit.md)
+- **Verification & Gate Status**: Targeted `eslint` on modified files (0 errors) and `npm run build` (20/20 pages, exit code 0) verified.
+
+---
+
+## [2026-12-04T09:24:00Z] — Prompt 9: Commit and Push `/admin/posts/[id]` Prerender Fix
+- **Phase / Stage**: `CONSTRUCTION / Git Commit & Push`
+- **User Input**: `"commit và push"`
+- **Clarifications / Decisions**:
+  - Staged and committed the Next.js 16 Cache Components prerender fix (`DynamicMarker` in `AdminDashboardLayout`, `Suspense` + static `metadata` in `EditPostPage`) and AI-DLC audit log updates to `origin/main`.
+- **Artifacts & Files Updated**:
+  - [`aidlc-docs/audit.md`](audit.md)
+  - Committed and pushed changes to `origin/main`.
+- **Verification & Gate Status**: Targeted `eslint` (0 errors) and `npm run build` (exit code 0) verified prior to commit.
