@@ -9,6 +9,7 @@ create table if not exists public.categories (
   name text not null,
   slug text unique not null,
   description text,
+  image_url text,
   sort_order integer default 0,
   created_at timestamptz default now()
 );

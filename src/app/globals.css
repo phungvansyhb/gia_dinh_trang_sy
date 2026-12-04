@@ -2,6 +2,7 @@
 
 :root {
   --background: #ffffff;
+  --surface-secondary: #f4f4f5;
   --foreground: #0a0a0a;
   --muted: #525252;
   --border-dashed: #a3a3a3;
@@ -9,6 +10,7 @@
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface-secondary: var(--surface-secondary);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-be-vietnam-pro), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-playfair-display), ui-serif, Georgia, serif;
@@ -19,7 +21,7 @@ html {
 }
 
 body {
-  background: var(--background);
+  background: var(--surface-secondary);
   color: var(--foreground);
   font-family: var(--font-sans);
 }
@@ -28,11 +30,21 @@ body {
 .bento-card {
   background-color: #ffffff;
   border: 1px dashed #a3a3a3;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .bento-card:hover {
   border-color: #0a0a0a;
+  box-shadow: 0 4px 16px -4px rgba(10, 10, 10, 0.06);
+}
+
+/* Hide scrollbars for horizontal category slider */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Review Article Rich Content Styling */

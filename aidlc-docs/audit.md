@@ -28,3 +28,36 @@
   - Appended entry to [`aidlc-docs/audit.md`](audit.md).
   - Committed all project files to git and pushed to `origin`.
 - **Verification & Gate Status**: `npm run build` previously passed (exit code 0); pushed to GitHub remote `phungvansyhb/gia_dinh_trang_sy`.
+
+---
+
+## [2026-12-04T08:41:00Z] — Prompt 3: Secondary Gray Background & Category Slider with Illustrative Images
+- **Phase / Stage**: `CONSTRUCTION / UI Enhancement`
+- **User Input**: `"tôi muốn có thêm secondary background màu xám , hiện tại nhìn hơi đơn điệu, phần chuyên mục tôi muốn hiển thị theo dạng slide trượt, có ảnh minh họa"`
+- **Clarifications / Decisions**:
+  - Added `--surface-secondary: #f4f4f5` (`bg-neutral-100`) as the secondary gray page background so white `.bento-card` tiles stand out with clear contrast, alternating with a crisp white banded section for the category slider.
+  - Created [`CategorySlider`](../src/components/CategorySlider.tsx) client component with horizontal snap scrolling, Prev/Next chevron controls, pagination dots, post count badges, and 16:10 illustrative images per category.
+  - Added optional `image_url` to [`Category`](../src/types/database.ts), [`supabase/schema.sql`](../supabase/schema.sql), and [`MOCK_CATEGORIES`](../src/lib/mock-data.ts) with slug-based fallback images so it works both with mock data and Supabase.
+- **Artifacts & Files Updated**:
+  - [`src/app/globals.css`](../src/app/globals.css)
+  - [`src/app/layout.tsx`](../src/app/layout.tsx)
+  - [`src/app/page.tsx`](../src/app/page.tsx)
+  - [`src/components/CategorySlider.tsx`](../src/components/CategorySlider.tsx)
+  - [`src/types/database.ts`](../src/types/database.ts)
+  - [`src/lib/mock-data.ts`](../src/lib/mock-data.ts)
+  - [`supabase/schema.sql`](../supabase/schema.sql)
+  - [`aidlc-docs/inception/application-design/ui-design.md`](inception/application-design/ui-design.md)
+  - [`aidlc-docs/aidlc-state.md`](aidlc-state.md)
+- **Verification & Gate Status**: `npx tsc --noEmit`, targeted `eslint` on modified files (0 errors), and `npm run build` all passed (exit code 0). (Pre-existing `npm run lint` error in `src/components/admin/TiptapEditor.tsx` noted separately).
+
+---
+
+## [2026-12-04T08:44:00Z] — Prompt 4: Commit and Push UI Enhancements
+- **Phase / Stage**: `CONSTRUCTION / Git Commit & Push`
+- **User Input**: `"commit and pusth"`
+- **Clarifications / Decisions**:
+  - Staged and committed secondary gray background (`--surface-secondary`), `CategorySlider` with illustrative images, schema/type updates, and AI-DLC documentation updates to GitHub.
+- **Artifacts & Files Updated**:
+  - Appended entry to [`aidlc-docs/audit.md`](audit.md).
+  - Committed and pushed all modified/new files to `origin`.
+- **Verification & Gate Status**: Verified `npm run build` passed before commit; pushed to remote repository.

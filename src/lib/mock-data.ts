@@ -7,6 +7,8 @@ export const MOCK_CATEGORIES: Category[] = [
     slug: "bim-ta",
     description:
       "Đánh giá thực tế các dòng bỉm dán, bỉm quần cho bé theo độ thấm hút, chống tràn và độ mỏng nhẹ.",
+    image_url:
+      "https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=900&q=80",
     sort_order: 1,
     created_at: "2026-01-01T00:00:00Z",
   },
@@ -16,6 +18,8 @@ export const MOCK_CATEGORIES: Category[] = [
     slug: "sua-dinh-duong",
     description:
       "Review sữa công thức, vitamin D3K2, men vi sinh và thực phẩm bổ sung cho mẹ và bé.",
+    image_url:
+      "https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?auto=format&fit=crop&w=900&q=80",
     sort_order: 2,
     created_at: "2026-01-01T00:00:00Z",
   },
@@ -25,6 +29,8 @@ export const MOCK_CATEGORIES: Category[] = [
     slug: "an-dam",
     description:
       "Ghế ăn dặm, nồi nấu cháo chậm, máy xay và dụng cụ ăn dặm đồng hành cùng con.",
+    image_url:
+      "https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?auto=format&fit=crop&w=900&q=80",
     sort_order: 3,
     created_at: "2026-01-01T00:00:00Z",
   },
@@ -34,6 +40,8 @@ export const MOCK_CATEGORIES: Category[] = [
     slug: "xe-day-ghe-ngoi",
     description:
       "Xe đẩy gấp gọn, địu trợ lực và ghế ngồi ô tô an toàn cho những chuyến đi.",
+    image_url:
+      "https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=900&q=80",
     sort_order: 4,
     created_at: "2026-01-01T00:00:00Z",
   },
@@ -43,6 +51,8 @@ export const MOCK_CATEGORIES: Category[] = [
     slug: "cham-soc-me",
     description:
       "Máy hút sữa không dây, kem trị rạn và đồ dùng thiết yếu cho mẹ bầu & sau sinh.",
+    image_url:
+      "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=900&q=80",
     sort_order: 5,
     created_at: "2026-01-01T00:00:00Z",
   },
