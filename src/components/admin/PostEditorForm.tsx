@@ -63,6 +63,10 @@ export function PostEditorForm({
       : [{ platform: "Shopee", label: "", url: "", price_text: "" }]
   );
   const [content, setContent] = useState(initialPost?.content || "");
+  const [tiktokUrl, setTiktokUrl] = useState(initialPost?.tiktok_url || "");
+  const [facebookUrl, setFacebookUrl] = useState(
+    initialPost?.facebook_url || ""
+  );
   const [isFeatured, setIsFeatured] = useState(
     initialPost?.is_featured || false
   );
@@ -132,6 +136,8 @@ export function PostEditorForm({
         cons: cleanCons,
         is_featured: isFeatured,
         status,
+        tiktok_url: tiktokUrl.trim() || null,
+        facebook_url: facebookUrl.trim() || null,
         published_at:
           status === "published"
             ? initialPost?.published_at || new Date().toISOString()
@@ -295,6 +301,34 @@ export function PostEditorForm({
               placeholder="Tóm tắt ngắn gọn trải nghiệm của mẹ để hiển thị ngoài trang chủ..."
               className="w-full px-3.5 py-2 text-sm border border-dashed border-neutral-400 focus:border-neutral-950 focus:outline-none"
             />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs uppercase tracking-wider font-semibold text-neutral-700 mb-1.5">
+                Link Video TikTok (@tiemdomevoi)
+              </label>
+              <input
+                type="url"
+                value={tiktokUrl}
+                onChange={(e) => setTiktokUrl(e.target.value)}
+                placeholder="https://www.tiktok.com/@tiemdomevoi/video/..."
+                className="w-full px-3.5 py-2 text-sm border border-dashed border-neutral-400 focus:border-neutral-950 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs uppercase tracking-wider font-semibold text-neutral-700 mb-1.5">
+                Link Bài viết Facebook (Voi&apos;s Little Corner)
+              </label>
+              <input
+                type="url"
+                value={facebookUrl}
+                onChange={(e) => setFacebookUrl(e.target.value)}
+                placeholder="https://www.facebook.com/meemvoi.9902/posts/..."
+                className="w-full px-3.5 py-2 text-sm border border-dashed border-neutral-400 focus:border-neutral-950 focus:outline-none"
+              />
+            </div>
           </div>
         </div>
 

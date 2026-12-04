@@ -43,6 +43,8 @@ export interface Post {
   cons: string[];
   is_featured: boolean;
   status: PostStatus;
+  tiktok_url?: string | null;
+  facebook_url?: string | null;
   view_count: number;
   published_at: string | null;
   created_at: string;

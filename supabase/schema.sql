@@ -29,11 +29,17 @@ create table if not exists public.posts (
   cons jsonb not null default '[]'::jsonb,
   is_featured boolean not null default false,
   status text not null default 'draft' check (status in ('draft', 'published')),
+  tiktok_url text,
+  facebook_url text,
   view_count integer not null default 0,
   published_at timestamptz,
   created_at timestamptz default now(),
   updated_at timestamptz default now()
 );
+
+-- Safe migration for existing databases
+alter table public.posts add column if not exists tiktok_url text;
+alter table public.posts add column if not exists facebook_url text;
 
 -- 3. Affiliate Links Table
 create table if not exists public.affiliate_links (

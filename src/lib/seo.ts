@@ -1,4 +1,5 @@
 import { Post } from "@/types/database";
+import { BRAND, SOCIAL_LINKS } from "@/lib/brand";
 
 export function getSiteUrl(): string {
   const raw =
@@ -13,12 +14,12 @@ export function buildWebsiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Gia Đình Trang Sỹ",
-    alternateName: "Review Mẹ & Bé Trung Thực",
+    name: BRAND.name,
+    alternateName: [BRAND.author, BRAND.shortTagline],
     url: siteUrl,
     inLanguage: "vi-VN",
-    description:
-      "Chia sẻ trải nghiệm thực tế, đánh giá công tâm các sản phẩm mẹ và bé: bỉm tã, sữa, ăn dặm, xe đẩy và đồ dùng cho mẹ sau sinh.",
+    description: BRAND.description,
+    sameAs: [SOCIAL_LINKS.facebook.url, SOCIAL_LINKS.tiktok.url],
     potentialAction: {
       "@type": "SearchAction",
       target: {
@@ -47,13 +48,15 @@ export function buildReviewJsonLd(post: Post) {
     image: post.cover_image ? [post.cover_image] : [`${siteUrl}/opengraph-image`],
     author: {
       "@type": "Organization",
-      name: "Gia Đình Trang Sỹ",
+      name: BRAND.author,
       url: siteUrl,
+      sameAs: [SOCIAL_LINKS.facebook.url, SOCIAL_LINKS.tiktok.url],
     },
     publisher: {
       "@type": "Organization",
-      name: "Gia Đình Trang Sỹ",
+      name: BRAND.name,
       url: siteUrl,
+      sameAs: [SOCIAL_LINKS.facebook.url, SOCIAL_LINKS.tiktok.url],
     },
     itemReviewed: {
       "@type": "Product",

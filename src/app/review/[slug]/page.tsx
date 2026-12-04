@@ -10,6 +10,8 @@ import { AffiliateBox } from "@/components/AffiliateBox";
 import { FacebookComments } from "@/components/FacebookComments";
 import { PostViewTracker } from "@/components/PostViewTracker";
 import { ReviewCard } from "@/components/ReviewCard";
+import { SocialVideoEmbed } from "@/components/SocialVideoEmbed";
+import { BRAND } from "@/lib/brand";
 import {
   getCategories,
   getPostBySlug,
@@ -131,7 +133,9 @@ async function ReviewDetailContent({
                 <Eye className="w-3.5 h-3.5" />
                 {post.view_count.toLocaleString("vi-VN")} lượt xem
               </span>
-              <span>Bởi Gia Đình Trang Sỹ</span>
+              <span>
+                Bởi {BRAND.name} ({BRAND.author})
+              </span>
             </div>
           </header>
 
@@ -160,6 +164,13 @@ async function ReviewDetailContent({
           <div
             className="review-prose bento-card p-5 sm:p-8"
             dangerouslySetInnerHTML={{ __html: post.content }}
+          />
+
+          {/* TikTok Video & Facebook Post Embed */}
+          <SocialVideoEmbed
+            tiktokUrl={post.tiktok_url}
+            facebookUrl={post.facebook_url}
+            productName={post.product_name}
           />
 
           {/* Affiliate Links Box */}

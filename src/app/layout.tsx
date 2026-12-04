@@ -24,27 +24,27 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Gia Đình Trang Sỹ — Review Sản Phẩm Mẹ & Bé Trung Thực",
-    template: "%s | Gia Đình Trang Sỹ",
+    default: "Voi's Little Corner — Review Sản Phẩm Mẹ & Bé | Gia Đình Trang Sỹ",
+    template: "%s | Voi's Little Corner",
   },
   description:
-    "Chia sẻ trải nghiệm thực tế, đánh giá công tâm các sản phẩm mẹ và bé: bỉm tã, sữa, ăn dặm, xe đẩy và đồ dùng cho mẹ sau sinh.",
+    "Voi's Little Corner (Gia Đình Trang Sỹ) — Chia sẻ trải nghiệm thực tế, đánh giá công tâm các sản phẩm mẹ và bé: bỉm tã, sữa, ăn dặm, xe đẩy và đồ dùng cho mẹ sau sinh.",
   alternates: {
     canonical: "./",
   },
   openGraph: {
     type: "website",
     locale: "vi_VN",
-    siteName: "Gia Đình Trang Sỹ",
-    title: "Gia Đình Trang Sỹ — Review Sản Phẩm Mẹ & Bé Trung Thực",
+    siteName: "Voi's Little Corner",
+    title: "Voi's Little Corner — Review Sản Phẩm Mẹ & Bé | Gia Đình Trang Sỹ",
     description:
-      "Chia sẻ trải nghiệm thực tế, đánh giá công tâm các sản phẩm mẹ và bé: bỉm tã, sữa, ăn dặm, xe đẩy và đồ dùng cho mẹ sau sinh.",
+      "Voi's Little Corner (Gia Đình Trang Sỹ) — Chia sẻ trải nghiệm thực tế, đánh giá công tâm các sản phẩm mẹ và bé.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Gia Đình Trang Sỹ — Review Sản Phẩm Mẹ & Bé Trung Thực",
+    title: "Voi's Little Corner — Review Sản Phẩm Mẹ & Bé | Gia Đình Trang Sỹ",
     description:
-      "Chia sẻ trải nghiệm thực tế, đánh giá công tâm các sản phẩm mẹ và bé.",
+      "Chia sẻ trải nghiệm thực tế, đánh giá công tâm các sản phẩm mẹ và bé cùng Gia Đình Trang Sỹ.",
   },
   robots: {
     index: true,

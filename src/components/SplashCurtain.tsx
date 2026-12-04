@@ -82,10 +82,10 @@ export function SplashCurtain() {
 
         {/* Brand Wordmark */}
         <p className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-white animate-[fadeInUp_0.55s_ease-out_0.1s_both]">
-          Gia Đình Trang Sỹ
+          Voi&apos;s Little Corner
         </p>
-        <p className="mt-2 text-[11px] uppercase tracking-[0.26em] text-neutral-400 animate-[fadeInUp_0.55s_ease-out_0.2s_both]">
-          Review Mẹ &amp; Bé Trung Thực
+        <p className="mt-2 text-[11px] uppercase tracking-[0.24em] text-neutral-400 animate-[fadeInUp_0.55s_ease-out_0.2s_both]">
+          by Gia Đình Trang Sỹ · Review Mẹ &amp; Bé
         </p>
 
         {/* Editorial Progress Line */}

@@ -5,6 +5,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Menu, Search, X } from "lucide-react";
 import { Category } from "@/types/database";
+import { BRAND, SOCIAL_LINKS } from "@/lib/brand";
+import { FacebookIcon, TikTokIcon } from "@/components/SocialIcons";
 
 interface HeaderProps {
   categories?: Category[];
@@ -36,10 +38,10 @@ export function Header({ categories = [] }: HeaderProps) {
             onClick={() => setMobileMenuOpen(false)}
           >
             <span className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-neutral-950">
-              Gia Đình Trang Sỹ
+              {BRAND.name}
             </span>
-            <span className="text-[10px] uppercase tracking-[0.2em] text-neutral-500 mt-1">
-              Review Mẹ &amp; Bé Trung Thực
+            <span className="text-[10px] uppercase tracking-[0.18em] text-neutral-500 mt-1">
+              by {BRAND.author}
             </span>
           </Link>
 
@@ -67,6 +69,27 @@ export function Header({ categories = [] }: HeaderProps) {
 
           {/* Actions */}
           <div className="flex items-center gap-2">
+            <a
+              href={SOCIAL_LINKS.facebook.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={SOCIAL_LINKS.facebook.label}
+              title={`Facebook: ${SOCIAL_LINKS.facebook.handle}`}
+              className="hidden sm:inline-flex p-2 border border-dashed border-neutral-300 hover:border-neutral-950 text-neutral-800 transition-colors"
+            >
+              <FacebookIcon className="w-4 h-4" />
+            </a>
+            <a
+              href={SOCIAL_LINKS.tiktok.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={SOCIAL_LINKS.tiktok.label}
+              title={`TikTok: ${SOCIAL_LINKS.tiktok.handle}`}
+              className="hidden sm:inline-flex p-2 border border-dashed border-neutral-300 hover:border-neutral-950 text-neutral-800 transition-colors"
+            >
+              <TikTokIcon className="w-4 h-4" />
+            </a>
+
             <button
               type="button"
               onClick={() => setSearchOpen((prev) => !prev)}
@@ -131,7 +154,7 @@ export function Header({ categories = [] }: HeaderProps) {
               onClick={() => setMobileMenuOpen(false)}
               className="py-2 border-b border-dashed border-neutral-200"
             >
-              Về Gia Đình Trang Sỹ
+              Về {BRAND.name}
             </Link>
             <Link
               href="/lien-he"
@@ -140,6 +163,27 @@ export function Header({ categories = [] }: HeaderProps) {
             >
               Chính sách &amp; Liên hệ
             </Link>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <a
+              href={SOCIAL_LINKS.facebook.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 inline-flex items-center justify-center gap-2 py-2 px-3 text-xs font-semibold border border-dashed border-neutral-400 hover:border-neutral-950"
+            >
+              <FacebookIcon className="w-3.5 h-3.5" />
+              Facebook
+            </a>
+            <a
+              href={SOCIAL_LINKS.tiktok.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 inline-flex items-center justify-center gap-2 py-2 px-3 text-xs font-semibold border border-dashed border-neutral-400 hover:border-neutral-950"
+            >
+              <TikTokIcon className="w-3.5 h-3.5" />
+              TikTok {SOCIAL_LINKS.tiktok.handle}
+            </a>
           </div>
 
           {categories.length > 0 && (

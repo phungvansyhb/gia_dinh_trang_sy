@@ -132,3 +132,42 @@
   - [`aidlc-docs/audit.md`](audit.md)
   - Committed and pushed changes to `origin/main`.
 - **Verification & Gate Status**: Targeted `eslint` (0 errors) and `npm run build` (exit code 0) verified prior to commit.
+
+---
+
+## [2026-12-04T09:38:30Z] — Prompt 10: Plan Synchronization with Voi's Little Corner (Facebook & TikTok)
+- **Phase / Stage**: `INCEPTION / Stage 1.6: Workflow Planning & Gate 1 Proposal`
+- **User Input**: `"gia đình tôi thực ra đã xây dựng 1 kênh FB và tiktok voi's littel corner (https://www.facebook.com/meemvoi.9902/, https://www.tiktok.com/@tiemdomevoi) hãy lên plan đồng bộ web hiện tại với hai kênh trên"`
+- **Clarifications / Decisions** (via `ask_question`):
+  - **Brand Positioning**: Rebrand main website title to **Voi's Little Corner** with **Gia Đình Trang Sỹ** credited as the author/family behind it.
+  - **Scope Selected**: Full 4-part sync (Brand & Social Links + SEO `sameAs`, Homepage Bento Social Showcase, TikTok/Facebook post embed fields in Admin & Review detail, Splash Curtain & OpenGraph image branding update).
+- **Artifacts & Files Updated**:
+  - Created plan artifact `sync_plan_vois_little_corner.md` (with `RequestFeedback: true` for Gate 1 approval).
+  - Updated [`aidlc-docs/audit.md`](audit.md).
+- **Verification & Gate Status**: Awaiting user Gate 1 approval (`Proceed`) before starting Construction.
+
+---
+
+## [2026-12-04T09:41:30Z] — Prompt 11: Implement Voi's Little Corner Synchronization (UNIT-01 to UNIT-04)
+- **Phase / Stage**: `CONSTRUCTION / Brand Sync, Social Showcase & Video Embeds`
+- **User Input**: `"implement plan"`
+- **Clarifications / Decisions**:
+  - **UNIT-01 (Brand & SEO)**: Created centralized [`src/lib/brand.ts`](../src/lib/brand.ts) for **Voi's Little Corner** (*by Gia Đình Trang Sỹ*), Facebook (`meemvoi.9902`), and TikTok (`@tiemdomevoi`); updated [`Header`](../src/components/Header.tsx), [`Footer`](../src/components/Footer.tsx), [`SplashCurtain`](../src/components/SplashCurtain.tsx), [`opengraph-image.tsx`](../src/app/opengraph-image.tsx), [`gioi-thieu/page.tsx`](../src/app/gioi-thieu/page.tsx), [`lien-he/page.tsx`](../src/app/lien-he/page.tsx), [`layout.tsx`](../src/app/layout.tsx), and JSON-LD `sameAs` in [`src/lib/seo.ts`](../src/lib/seo.ts).
+  - **UNIT-02 (Homepage Social Showcase)**: Created [`SocialShowcase`](../src/components/SocialShowcase.tsx) Bento section on [`src/app/page.tsx`](../src/app/page.tsx) highlighting TikTok (`@tiemdomevoi`) and Facebook (`meemvoi.9902`).
+  - **UNIT-03 (Post Video/Social Embeds)**: Added `tiktok_url` and `facebook_url` to [`supabase/schema.sql`](../supabase/schema.sql) (with idempotent `ALTER TABLE`), [`Post`](../src/types/database.ts), [`PostEditorForm`](../src/components/admin/PostEditorForm.tsx), and created [`SocialVideoEmbed`](../src/components/SocialVideoEmbed.tsx) rendered in [`review/[slug]/page.tsx`](../src/app/review/%5Bslug%5D/page.tsx).
+- **Artifacts & Files Updated**:
+  - Created [`src/lib/brand.ts`](../src/lib/brand.ts), [`src/components/SocialIcons.tsx`](../src/components/SocialIcons.tsx), [`src/components/SocialShowcase.tsx`](../src/components/SocialShowcase.tsx), [`src/components/SocialVideoEmbed.tsx`](../src/components/SocialVideoEmbed.tsx).
+  - Updated [`supabase/schema.sql`](../supabase/schema.sql), [`src/types/database.ts`](../src/types/database.ts), [`src/lib/seo.ts`](../src/lib/seo.ts), [`src/components/Header.tsx`](../src/components/Header.tsx), [`src/components/Footer.tsx`](../src/components/Footer.tsx), [`src/components/SplashCurtain.tsx`](../src/components/SplashCurtain.tsx), [`src/components/admin/PostEditorForm.tsx`](../src/components/admin/PostEditorForm.tsx), [`src/app/layout.tsx`](../src/app/layout.tsx), [`src/app/page.tsx`](../src/app/page.tsx), [`src/app/opengraph-image.tsx`](../src/app/opengraph-image.tsx), [`src/app/gioi-thieu/page.tsx`](../src/app/gioi-thieu/page.tsx), [`src/app/lien-he/page.tsx`](../src/app/lien-he/page.tsx), [`src/app/review/[slug]/page.tsx`](../src/app/review/%5Bslug%5D/page.tsx), [`aidlc-docs/audit.md`](audit.md).
+- **Verification & Gate Status**: Running `npx tsc --noEmit`, targeted `eslint`, and `npm run build`.
+
+---
+
+## [2026-12-04T09:47:00Z] — Prompt 12: Commit and Push Voi's Little Corner Synchronization
+- **Phase / Stage**: `CONSTRUCTION / Git Commit & Push`
+- **User Input**: `"commit and push"`
+- **Clarifications / Decisions**:
+  - Staged and committed all changes for the **Voi's Little Corner** (*by Gia Đình Trang Sỹ*) brand sync, Homepage `SocialShowcase`, `tiktok_url` / `facebook_url` schema + Admin editor + `SocialVideoEmbed`, and AI-DLC audit log updates to `origin/main`.
+- **Artifacts & Files Updated**:
+  - [`aidlc-docs/audit.md`](audit.md)
+  - Committed and pushed all new/modified files to `origin/main`.
+- **Verification & Gate Status**: `npx tsc --noEmit`, targeted `eslint` (0 errors), and `npm run build` (20/20 pages, exit code 0) verified prior to commit.

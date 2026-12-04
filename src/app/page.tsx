@@ -5,8 +5,10 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ReviewCard } from "@/components/ReviewCard";
 import { CategorySlider } from "@/components/CategorySlider";
+import { SocialShowcase } from "@/components/SocialShowcase";
 import { getCategories, getPublishedPosts } from "@/lib/data";
 import { buildWebsiteJsonLd } from "@/lib/seo";
+import { BRAND } from "@/lib/brand";
 
 async function HomeContent() {
   const [categories, posts] = await Promise.all([
@@ -45,15 +47,15 @@ async function HomeContent() {
               <div>
                 <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] font-semibold px-2.5 py-1 border border-dashed border-neutral-900 bg-neutral-100">
                   <Sparkles className="w-3 h-3" />
-                  Nhật ký mẹ &amp; bé
+                  {BRAND.name} · {BRAND.author}
                 </span>
                 <h1 className="font-serif text-3xl sm:text-4xl font-bold text-neutral-950 leading-tight mt-4">
                   Review đồ mẹ &amp; bé từ trải nghiệm thật.
                 </h1>
                 <p className="mt-3 text-sm sm:text-base text-neutral-600 leading-relaxed">
-                  Không quảng cáo sáo rỗng. Gia Đình Trang Sỹ chia sẻ góc nhìn
-                  công tâm, ưu &amp; nhược điểm rõ ràng sau thời gian sử dụng
-                  thực tế cùng con.
+                  Không quảng cáo sáo rỗng. {BRAND.name} ({BRAND.author}) chia sẻ
+                  góc nhìn công tâm, ưu &amp; nhược điểm rõ ràng sau thời gian
+                  sử dụng thực tế cùng bé Voi.
                 </p>
               </div>
 
@@ -119,6 +121,9 @@ async function HomeContent() {
             </div>
           )}
         </section>
+
+        {/* Social Showcase Bento Section */}
+        <SocialShowcase />
       </main>
 
       <Footer categories={categories} />

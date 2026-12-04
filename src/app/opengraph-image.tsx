@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Gia Đình Trang Sỹ — Review Sản Phẩm Mẹ & Bé Trung Thực";
+export const alt = "Voi's Little Corner — Review Sản Phẩm Mẹ & Bé | Gia Đình Trang Sỹ";
 export const size = {
   width: 1200,
   height: 630,
@@ -102,18 +102,18 @@ export default function OpenGraphImage() {
                     letterSpacing: "-0.02em",
                   }}
                 >
-                  Gia Đình Trang Sỹ
+                  Voi&apos;s Little Corner
                 </span>
                 <span
                   style={{
                     fontSize: "13px",
-                    letterSpacing: "0.22em",
+                    letterSpacing: "0.18em",
                     textTransform: "uppercase",
                     color: "#525252",
                     marginTop: "4px",
                   }}
                 >
-                  Nhật ký mẹ &amp; bé
+                  by Gia Đình Trang Sỹ
                 </span>
               </div>
             </div>
@@ -128,7 +128,7 @@ export default function OpenGraphImage() {
                 textTransform: "uppercase",
               }}
             >
-              Review Trung Thực
+              Review Mẹ &amp; Bé
             </div>
           </div>
 
@@ -167,9 +167,9 @@ export default function OpenGraphImage() {
               color: "#525252",
             }}
           >
-            <span>Ưu &amp; nhược điểm rõ ràng • Không quảng cáo sáo rỗng</span>
+            <span>TikTok @tiemdomevoi • Facebook meemvoi.9902</span>
             <span style={{ color: "#0A0A0A", fontWeight: 700 }}>
-              Gia Đình Trang Sỹ
+              Voi&apos;s Little Corner
             </span>
           </div>
         </div>
